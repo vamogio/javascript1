@@ -271,7 +271,7 @@ Este projeto foi criado para fins educacionais. Se você encontrar bugs ou tiver
 ---
 
 **🎓 Desenvolvido para a disciplina de Desenvolvimento Web I pelo professor Willian Steffen**  
-**📅 Aula 03 - Introdução ao JavaScript**  
+**📅 Aula - Introdução ao JavaScript**  
 **🎯 Objetivo: Aprendizado prático dos fundamentos de JavaScript**
 
 ---
