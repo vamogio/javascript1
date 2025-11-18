@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projeto JavaScript - Introdução</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header Principal -->
+    <header class="main-header">
+        <h1>🚀 Projeto JavaScript </h1>
+        <p>Fundamentos e Prática de JavaScript</p>
+        <nav class="main-nav">
+            <a href="#basicos">Comandos Básicos</a>
+            <a href="#calculadora">Calculadora</a>
+            <a href="#dom">Manipulação DOM</a>
+            <a href="#contador">Contador</a>
+            <a href="#jogo">Jogo</a>
+            <a href="#extras">Extras</a>
+        </nav>
+    </header>
+
+    <!-- Seção: Comandos Básicos -->
+    <section id="basicos" class="section">
+        <h2>📝 Comandos Básicos JavaScript</h2>
+        <div class="examples-grid">
+            <!-- Console.log -->
+            <div class="example-card">
+                <h3>Console.log()</h3>
+                <p>Exibir mensagens no console do navegador</p>
+                <button onclick="exemploConsole()">Testar Console</button>
+                <div class="code-preview">
+                    <code>console.log('Hello World!');</code>
+                </div>
+            </div>
+
+            <!-- Alert -->
+            <div class="example-card">
+                <h3>Alert()</h3>
+                <p>Exibir alertas para o usuário</p>
+                <button onclick="exemploAlert()">Testar Alert</button>
+                <div class="code-preview">
+                    <code>alert('Bem-vindo!');</code>
+                </div>
+            </div>
+
+            <!-- Prompt -->
+            <div class="example-card">
+                <h3>Prompt()</h3>
+                <p>Receber dados do usuário</p>
+                <button onclick="exemploPrompt()">Testar Prompt</button>
+                <div class="code-preview">
+                    <code>let nome = prompt('Seu nome?');</code>
+                </div>
+            </div>
+
+            <!-- Confirm -->
+            <div class="example-card">
+                <h3>Confirm()</h3>
+                <p>Perguntas sim/não</p>
+                <button onclick="exemploConfirm()">Testar Confirm</button>
+                <div class="code-preview">
+                    <code>let resposta = confirm('Continuar?');</code>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção: Calculadora -->
+    <section id="calculadora" class="section">
+        <h2>🔢 Calculadora Interativa</h2>
+        <div class="calculator-container">
+            <div class="calculator">
+                <h3>Calculadora Simples</h3>
+                <div class="calc-inputs">
+                    <input type="number" id="num1" placeholder="Primeiro número">
+                    <select id="operacao">
+                        <option value="+">+</option>
+                        <option value="-">-</option>
+                        <option value="*">×</option>
+                        <option value="/">÷</option>
+                    </select>
+                    <input type="number" id="num2" placeholder="Segundo número">
+                </div>
+                <button onclick="calcular()">Calcular</button>
+                <div id="resultado-calc" class="resultado"></div>
+            </div>
+            
+            <div class="calculator-prompt">
+                <h3>Calculadora com Prompt</h3>
+                <p>Versão usando prompt() como nos slides</p>
+                <button onclick="calculadoraPrompt()">Iniciar Calculadora</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção: Manipulação DOM -->
+    <section id="dom" class="section">
+        <h2>🌐 Manipulação do DOM</h2>
+        <div class="dom-examples">
+            <!-- Seleção de Elementos -->
+            <div class="dom-card">
+                <h3>Seleção de Elementos</h3>
+                <p id="texto-exemplo">Este texto pode ser modificado</p>
+                <button onclick="selecionarElemento()">Selecionar por ID</button>
+                <button onclick="selecionarPorClasse()">Selecionar por Classe</button>
+                <div class="exemplo-classe">Elemento com classe</div>
+            </div>
+
+            <!-- Modificação de Conteúdo -->
+            <div class="dom-card">
+                <h3>Modificação de Conteúdo</h3>
+                <p id="texto-modificavel">Texto original</p>
+                <button onclick="mudarTexto()">Mudar textContent</button>
+                <button onclick="mudarHTML()">Mudar innerHTML</button>
+                <button onclick="restaurarTexto()">Restaurar</button>
+            </div>
+
+            <!-- Modificação de Estilos -->
+            <div class="dom-card">
+                <h3>Modificação de Estilos</h3>
+                <div id="elemento-estilo" class="estilo-exemplo">Elemento para estilizar</div>
+                <button onclick="mudarCor()">Mudar Cor</button>
+                <button onclick="mudarTamanho()">Mudar Tamanho</button>
+                <button onclick="adicionarClasse()">Adicionar Classe</button>
+                <button onclick="removerClasse()">Remover Classe</button>
+            </div>
+
+            <!-- Lista Dinâmica -->
+            <div class="dom-card">
+                <h3>Lista Dinâmica</h3>
+                <ul id="lista-dinamica">
+                    <li>Item inicial</li>
+                </ul>
+                <button onclick="adicionarItem()">Adicionar Item</button>
+                <button onclick="removerUltimoItem()">Remover Último</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção: Contador -->
+    <section id="contador" class="section">
+        <h2>🎪 Contador Interativo</h2>
+        <div class="contador-container">
+            <div class="contador">
+                <h3>Contador</h3>
+                <div id="numero-contador" class="numero-display">0</div>
+                <div class="contador-buttons">
+                    <button onclick="incrementar()" class="btn-incrementar">+</button>
+                    <button onclick="decrementar()" class="btn-decrementar">-</button>
+                    <button onclick="resetar()" class="btn-reset">Reset</button>
+                </div>
+                <div class="contador-info">
+                    <p>Valor atual: <span id="valor-atual">0</span></p>
+                    <p>Status: <span id="status-contador">Neutro</span></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção: Jogo de Adivinhação -->
+    <section id="jogo" class="section">
+        <h2>🎮 Jogo de Adivinhação</h2>
+        <div class="jogo-container">
+            <div class="jogo">
+                <h3>Adivinhe o Número (1-100)</h3>
+                <div class="jogo-info">
+                    <p>Tentativas restantes: <span id="tentativas-restantes">7</span></p>
+                    <p>Última dica: <span id="ultima-dica">Faça seu primeiro palpite!</span></p>
+                </div>
+                <div class="jogo-input">
+                    <input type="number" id="palpite" min="1" max="100" placeholder="Seu palpite (1-100)">
+                    <button onclick="fazerPalpite()">Tentar</button>
+                </div>
+                <button onclick="novoJogo()" class="btn-novo-jogo">Novo Jogo</button>
+                <div id="historico-palpites" class="historico"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção: Funcionalidades Extras -->
+    <section id="extras" class="section">
+        <h2>✨ Funcionalidades Extras</h2>
+        <div class="extras-grid">
+            <!-- Lista de Tarefas -->
+            <div class="extra-card">
+                <h3>📋 Lista de Tarefas</h3>
+                <div class="todo-input">
+                    <input type="text" id="nova-tarefa" placeholder="Nova tarefa">
+                    <button onclick="adicionarTarefa()">Adicionar</button>
+                </div>
+                <ul id="lista-tarefas"></ul>
+            </div>
+
+            <!-- Mudança de Tema -->
+            <div class="extra-card">
+                <h3>🎨 Mudança de Tema</h3>
+                <p>Alterne entre tema claro e escuro</p>
+                <button onclick="alternarTema()" id="btn-tema">🌙 Tema Escuro</button>
+            </div>
+
+            <!-- Gerador de Cores -->
+            <div class="extra-card">
+                <h3>🌈 Gerador de Cores</h3>
+                <div id="cor-display" class="cor-display"></div>
+                <button onclick="gerarCorAleatoria()">Gerar Cor</button>
+                <p id="codigo-cor">#000000</p>
+            </div>
+
+            <!-- Validador Simples -->
+            <div class="extra-card">
+                <h3>✅ Validador de Email</h3>
+                <input type="email" id="email-validar" placeholder="Digite um email">
+                <button onclick="validarEmail()">Validar</button>
+                <div id="resultado-validacao"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <p>🎓 Projeto desenvolvido para Fundamentos de JavaScript</p>
+        <p>Conceitos: Variáveis, Tipos de Dados, Operadores, DOM, Eventos</p>
+    </footer>
+
+    <!-- Scripts JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
